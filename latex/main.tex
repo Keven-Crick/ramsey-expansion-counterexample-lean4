@@ -1,0 +1,170 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={The Ramsey Expansion Counterexample and the Exact Depth for the Overlap Colouring},
+  pdfauthor={Keven Crick},
+  pdfsubject={Ramsey Expansion, Structural Ramsey Theory, Strong Amalgamation, Lean 4, Formal Verification}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{The Ramsey Expansion Counterexample and the Exact Depth for the Overlap Colouring}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} The Ramsey Expansion Counterexample and the Exact Depth\\[3pt]
+  for the Overlap Colouring}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+Manuel Bodirsky, Jan Hubi\v{c}ka, and Mat\v{e}j Kone\v{c}n\'y (\texttt{arXiv:2612.28215v1}) recently refuted the Ramsey expansion conjecture by constructing a finitely bounded strong amalgamation class $\mathcal{K}$ built from two oppositely read binary trees $T_n$, in which the two-element structure $T_0$ has infinite Ramsey degree and $\mathcal{K}$ admits no precompact Ramsey expansion. \textbf{The class, the full trees, the overlap colouring, and the counterexample theorems are due to Bodirsky, Hubi\v{c}ka, and Kone\v{c}n\'y.} This paper provides an independent, self-contained pure-core \texttt{Lean~4.37.0} formalization (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $1{,}125$ lines across two modules) of their finite argument, including both the six-vertex local criterion (\texttt{observation2}) and an explicit finite forbidden family (\texttt{finiteBasis}), together with the obstruction to precompact Ramsey expansions (\texttt{noPrecompactRamsey}) stated for a pair-level expansion interface. We also formalize two additional sharpenings not stated in \texttt{arXiv:2612.28215} (with no claim of priority): (1)~\texttt{sharpDepth}, establishing that for every $m \ge 2$ the depth $2m - 3$ in Proposition~5 is exact for the paper's overlap colouring $\chi_m$ (one red leaf seeing all $m$ colours); and (2)~\texttt{sixMinimal}, an explicit six-vertex minimal obstruction showing that the bound six in Observation~2 cannot be lowered to five. All $17$ public theorems pass \texttt{lake build} and \texttt{lake env leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, backed by a $185$-mutant specification anti-vacuity audit ($88/89$ falsifying alarms killed plus $1$ equivalent \texttt{observation2} variant, $24/24$ hypothesis-weakening killed, $10/10$ targeted variants killed).
+\end{abstract}
+
+\section{Attribution, Counterexample Overview, and Scope}
+\label{sec:intro}
+
+Bodirsky, Hubi\v{c}ka, and Kone\v{c}n\'y~\cite{bhk2026} consider finite structures in a language with one unary predicate (red or blue leaves) and one quaternary relation $R$ comparing split levels on unordered pairs of distinct leaves of the same colour. Their class $\mathcal{K}$ consists of finite structures where: (i)~$R$ is a total preorder on same-colour unordered pairs and false elsewhere; and (ii)~on every triple of red leaves the minimum split occurs exactly twice, while on every triple of blue leaves the maximum occurs exactly twice. The canonical full structure $T_n$ has one red and one blue leaf for every binary word of length $n$, with red pairs splitting at their first differing bit and blue pairs at their last differing bit. Under the overlap colouring $\chi_m(x, y) = \sum_i x_i y_i \bmod m$, every embedded copy of $T_{2m-3}$ inside any $T_N$ contains a red leaf seeing all $m$ colours against the blue leaves of the copy.
+
+\begin{scopebox}{Attribution and Explicit Formalization Scope Disclosures}
+\small
+\textbf{Credit:} The class $\mathcal{K}$, trees $T_n$, colouring $\chi_m$, Observation~2, Lemma~3, Proposition~4, Proposition~5, and Theorem~1 are entirely due to Bodirsky, Hubi\v{c}ka, and Kone\v{c}n\'y~\cite{bhk2026}. The two sharpenings \texttt{sharpDepth} and \texttt{sixMinimal} are not stated in~\cite{bhk2026} and carry no claim of global priority. \textbf{Explicit Scope Caveats:} (1)~\emph{Observation~2 holds essentially by construction:} because $\mathcal{K}$ is defined in Lean by a single six-variable universal law, the length bound in \texttt{observation2} carries little content (its ``at least six'' variant is also true); the substantive content resides in the six-variable law encoding conditions~(i)--(ii), \texttt{sixMinimal}, and \texttt{finiteBasis}. (2)~\emph{Finite boundedness:} \texttt{mainTheorem} bundles \texttt{observation2}, while the explicit forbidden-family characterization is the separate theorem \texttt{finiteBasis} in \texttt{Catalogue.lean}. (3)~\emph{Ramsey degrees \& Fra\"iss\'e limit:} Ramsey degrees are not defined as Lean objects (\texttt{infiniteDegree} formalizes the concrete \S4 statement), and the Fra\"iss\'e limit, homogeneous-structure conjecture form, and topological-dynamics remarks of~\cite[\S5]{bhk2026} are not formalized.
+\end{scopebox}
+
+\section{Formalized Paper Results and Pair-Expansion Interface}
+\label{sec:paper}
+
+All public declarations live in namespace \texttt{TwoTrees} across \nolinkurl{RamseyExpansionDisproof/Solution.lean} (\texttt{09b5bcd1\ldots}, $15$ public theorems) and \nolinkurl{RamseyExpansionDisproof/Catalogue.lean} (\texttt{3b98791b\ldots}, $2$ public theorems). A finite structure is represented by a vertex type with a covering list, a colour map, and a \texttt{Prop}-valued quaternary relation; embeddings are injective and preserve and reflect colour and relation.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Core Paper Lemmas (\texttt{Solution.lean}):} \texttt{observation2} (six-vertex local criterion), \texttt{treeK} ($T_n \in \mathcal{K}$ for all $n$), \texttt{lemma3} (extension of compatible partial assignments into $T_n$), \texttt{proposition4} (strong amalgamation with exact agreement and disjoint images outside the common part), \texttt{proposition5} (for $m \ge 2$, $n \ge 2m - 3$, and every embedding $T_n \to T_N$, some red leaf sees all $m$ colours under $\chi_m$), \texttt{infiniteDegree} (for every $m \ge 2$ and $C \in \mathcal{K}$, an $m$-colouring of embeddings $T_0 \to C$ surjective on every embedded $T_{2m-3}$), and \texttt{mainTheorem} (bundling the class-level results).
+  \item \textbf{Explicit Forbidden Family (\texttt{Catalogue.lean}):} \texttt{finiteBasis} establishes finite boundedness in the forbidden-substructure sense of~\cite{bhk2026}: an explicit finite list of minimal structures on at most six vertices (retaining labelled copies, proved exact without enumeration; certified by \texttt{testSpec}) such that $A \in \mathcal{K}$ iff no listed structure embeds into $A$.
+  \item \textbf{Precompact Ramsey Obstruction (\texttt{noPrecompactRamsey}):} Stated over an interface \texttt{PairExpansion} recording only functorial restriction of expansions along embeddings, reducts forming $\mathcal{K}$, finitely many expansions of $T_0$, and Ramsey arrows for expansions of $T_0$. Any precompact Ramsey expansion induces such an interface; iterating the Ramsey arrow once per expansion of $T_0$ contradicts \texttt{infiniteDegree}.
+\end{itemize}
+
+\section{Two Formalized Sharpenings (\texorpdfstring{\texttt{sharpDepth}}{sharpDepth} and \texorpdfstring{\texttt{sixMinimal}}{sixMinimal})}
+\label{sec:sharpenings}
+
+\begin{theorem}[Exact Depth for the Overlap Colouring, \textup{\texttt{TwoTrees.sharpDepth}}]
+\label{thm:sharp}
+Let $m \ge 2$ and $n \ge 0$. Every embedding $f : T_n \to T_N$ (over all $N$) has a red leaf seeing all $m$ residue classes of $\chi_m$ against the blue leaves of $f(T_n)$ if and only if $n \ge 2m - 3$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The sufficiency $n \ge 2m - 3$ is \texttt{proposition5}. For necessity, let $k = m - 2$ and embed $T_{2k}$ into $T_{3k}$ block-by-block on consecutive two-bit blocks: map each red block $(a, b) \mapsto (1, a, b)$ and each blue block $(c, d) \mapsto (1 - cd, c, d)$. The red filler bit is constant, and the blue filler bit precedes both bits it depends on, so neither alters first-difference (red) or last-difference (blue) split orderings, preserving embeddings. Each block contributes $1 - cd + ac + bd \in \{a \lor b,\; (a \lor b) + 1\}$ to the inner product. For any fixed red word with $A$ nonzero blocks, every overlap score lies in $[A, A + k]$, which spans at most $k + 1 = m - 1$ residues modulo $m$, so every red leaf misses at least one colour (different rows may miss different colours). Prefixing zeros handles every depth $n < 2k = 2m - 4$.
+\end{proof}
+
+\begin{theorem}[Optimality of Six Vertices, \textup{\texttt{TwoTrees.sixMinimal}}]
+\label{thm:six}
+There exists an explicit six-vertex structure $M_6 \notin \mathcal{K}$ such that every proper substructure of $M_6$ lies in $\mathcal{K}$. Consequently, the bound six in Observation~2 cannot be lowered to five.
+\end{theorem}
+\begin{proof}[Construction]
+Take six red leaves grouped into three pairs, place the three internal pair split levels strictly above all cross-pair split levels, and order those three internal levels cyclically. Transitivity fails on all six vertices, whereas deleting any single vertex destroys one internal pair and restores every defining law.
+\end{proof}
+
+\section{Dual-ISA Verification and Specification Anti-Vacuity Audit}
+\label{sec:verify}
+
+The unmodified Lake package (\nolinkurl{RamseyExpansionDisproof/Solution.lean} + \nolinkurl{Catalogue.lean}, $1{,}125$ lines, $66$ theorems, $17$ public) was verified under official \texttt{Lean~4.37.0}~\cite{moura2021lean4} (commit \texttt{8ace68f1\ldots}) on both \texttt{x86\_64} and \texttt{aarch64}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Dual-ISA Kernel \& Fresh Replay:} Both architectures complete \texttt{lake build} ($0$ errors, $0$ warnings), \texttt{checks/Audit.lean}, \texttt{checks/BasisAudit.lean}, and \texttt{lake env leanchecker -{}-fresh} on \texttt{Catalogue} with exit \texttt{0}, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and byte-identical \texttt{\#print axioms} tables across all $17$ public theorems reporting strictly $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (\texttt{memWords} uses only $\{\texttt{propext}, \texttt{Quot.sound}\}$).
+  \item \textbf{Automated \& Targeted Mutation Audit:} Across $185$ automated specification mutants ($167$ killed; Table~\ref{tab:audit}), $88/89$ falsifying-alarm mutants were killed (the sole survivor replaces ``at most six'' by ``at least six'' in \texttt{observation2}, which is itself true per Scope Caveat~1 above; $0$ untriaged falsifying alarms), all $24/24$ hypothesis-weakening mutants were killed, and the remaining $17$ survivors are expected benign controls ($10$ hypothesis strengthenings / conclusion weakenings + $7$ planted duplicate-hypothesis controls). All $10/10$ targeted negative variants (depth $2m - 4$ in \texttt{sharpDepth}, \texttt{proposition5}, and \texttt{infiniteDegree}, extra colour, five vertices in \texttt{observation2}, $3$-element $T_0$, linear six-vertex witness, non-reflecting embeddings, non-precompact expansion, and tree laws without ``exactly twice'') were rejected by Lean.
+  \item \textbf{Fail-Closed Replay:} Running \texttt{python3 -IB repro/verify\_all.py} checks exact SHA-256 digests of all four \texttt{.lean} files, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lake} runs the full live build, audits, and \texttt{leanchecker -{}-fresh}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of dual-ISA official \texttt{Lean~4.37.0} verification and specification anti-vacuity audit ($0$ untriaged falsifying alarms).}
+\label{tab:audit}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Notes} \\
+\midrule
+\texttt{lake build} + \texttt{leanchecker} & $1{,}125$ L, $17$ thms & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; std.\ axioms only \\
+\rowcolor{RowShade}
+Falsifying-alarm mutants & $89$ mutants & $88/89$ killed & Sole survivor: \texttt{observation2} $\le 6 \to \ge 6$ (true; Caveat~1) \\
+Hypothesis-weakening & $24$ mutants & $24/24$ killed & $0$ unused hypotheses \\
+\rowcolor{RowShade}
+Benign / strengthening & $72$ other muts & $55$ K, $17$ S & $7$ planted dup-hyp controls + $10$ valid strengthenings \\
+Targeted (\texttt{K01--K10}) & $10$ variants & $10/10$ killed & Depth $2m-4$, $5$-vertex \texttt{obs2}, non-reflecting, etc. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+We have formalized and dual-ISA kernel-verified in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only) the finite Ramsey-expansion counterexample of Bodirsky, Hubi\v{c}ka, and Kone\v{c}n\'y~\cite{bhk2026}, together with an explicit finite forbidden family (\texttt{finiteBasis}), the exact overlap-colouring depth (\texttt{sharpDepth}), and six-vertex minimality (\texttt{sixMinimal}).
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

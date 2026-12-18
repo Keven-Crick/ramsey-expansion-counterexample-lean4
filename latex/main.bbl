@@ -1,0 +1,15 @@
+\begin{thebibliography}{1}
+
+\bibitem{bhk2026}
+Manuel Bodirsky, Jan Hubi{\v{c}}ka, and Mat{\v{e}}j Kone{\v{c}}n{\'y}.
+\newblock A counterexample to the {Ramsey} expansion conjecture.
+\newblock arXiv:2612.28215, \url{https://arxiv.org/abs/2612.28215}, December
+  2026.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\end{thebibliography}

@@ -1,0 +1,74 @@
+{
+  "schema": "ramsey_expansion.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "public_theorems_audited": 17,
+  "total_lines_solution_and_catalogue": 1125,
+  "modules": [
+    {
+      "path": "RamseyExpansionDisproof/Solution.lean",
+      "sha256": "09b5bcd1b4b99acff0bb59c3ee771e628dd51c37d636d82f4245f904c41369cd",
+      "public_theorems": 15,
+      "verdict": "PASS"
+    },
+    {
+      "path": "RamseyExpansionDisproof/Catalogue.lean",
+      "sha256": "3b98791b28387cef81370b4618cb9465247299b016c238a8b0d65bd3db49bf77",
+      "public_theorems": 2,
+      "verdict": "PASS"
+    },
+    {
+      "path": "checks/Audit.lean",
+      "sha256": "c895e159705c2cd5cf7f133517f5e1923d4caacd9023302e740d4a8b442f7b9c",
+      "role": "axiom_audit",
+      "verdict": "PASS"
+    },
+    {
+      "path": "checks/BasisAudit.lean",
+      "sha256": "bd36a3e4c859dd8a14fac29afb93ad836ee1295db905e22cd39b2f5ff9b79a53",
+      "role": "axiom_and_minimality_audit",
+      "verdict": "PASS"
+    }
+  ],
+  "architecture_confirmations": [
+    {
+      "arch": "x86_64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "arch": "aarch64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "anti_vacuity_audit": {
+    "total_mutants": 185,
+    "killed": 167,
+    "falsifying_alarm_killed": 88,
+    "falsifying_alarm_total": 89,
+    "falsifying_alarm_equivalent": 1,
+    "falsifying_alarm_untriaged": 0,
+    "hyp_weakening_killed": 24,
+    "hyp_weakening_total": 24,
+    "other_benign_survivors": 17,
+    "targeted_mutants_killed": 10,
+    "targeted_mutants_total": 10,
+    "equivalent_note": "Sole FA survivor replaces 'at most six' by 'at least six' in observation2, which is itself true because K is defined by a six-variable universal law (caveat C11)."
+  }
+}

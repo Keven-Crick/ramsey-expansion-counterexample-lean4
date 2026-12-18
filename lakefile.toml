@@ -1,0 +1,7 @@
+name = "RamseyExpansionDisproof"
+version = "1.0.0"
+defaultTargets = ["RamseyExpansionDisproof"]
+
+[[lean_lib]]
+name = "RamseyExpansionDisproof"
+roots = ["RamseyExpansionDisproof.Solution", "RamseyExpansionDisproof.Catalogue"]

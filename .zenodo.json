@@ -1,0 +1,24 @@
+{
+  "title": "The Ramsey Expansion Counterexample and the Exact Depth for the Overlap Colouring",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. A pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide) of the counterexample of Manuel Bodirsky, Jan Hubička, and Matěj Konečný (arXiv:2612.28215v1, A counterexample to the Ramsey expansion conjecture): a finitely bounded strong amalgamation class K built from two oppositely read binary trees T_n in which the two-element member T_0 has infinite Ramsey degree (in the concrete form of Section 4 of the paper), yielding an obstruction to precompact Ramsey expansions stated for an interface requiring only pair-level consequences. Finite boundedness is proved both via the six-vertex local criterion (observation2, which holds essentially by construction of the six-variable defining law) and as an explicit finite forbidden family (finiteBasis). Two additional results not stated in arXiv:2612.28215 (no claim of priority) are proved: sharpDepth (for every m >= 2, depth 2m - 3 is exact for the paper's overlap colouring chi_m) and sixMinimal (the six-vertex bound in Observation 2 cannot be lowered to five). All 17 public theorems across 1,125 lines pass lake build and lake env leanchecker --fresh identically on x86_64 and aarch64 using strictly standard axioms {propext, Classical.choice, Quot.sound}, alongside a 185-mutant anti-vacuity audit (88/89 falsifying alarms killed + 1 equivalent observation2 variant, 24/24 hypothesis-weakening killed, 10/10 targeted variants killed, 0 untriaged FA). The mathematics of arXiv:2612.28215 is due to Bodirsky, Hubička, and Konečný; Ramsey degrees as Lean objects and the Fraïssé limit / homogeneous-structure formulation are not formalized.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Ramsey expansion",
+    "structural Ramsey theory",
+    "Ramsey degree",
+    "strong amalgamation",
+    "finitely bounded class",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}
