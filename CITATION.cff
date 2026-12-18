@@ -4,6 +4,7 @@ type: software
 title: "The Ramsey Expansion Counterexample and the Exact Depth for the Overlap Colouring"
 version: "1.0.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25390127"
 license: Apache-2.0
 authors:
   - family-names: "Crick"

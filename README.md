@@ -1,5 +1,7 @@
 # The Ramsey expansion counterexample and the exact depth for the overlap colouring
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25390127.svg)](https://doi.org/10.5281/zenodo.25390127) · **Zenodo (PDF + archive):** [10.5281/zenodo.25390127](https://zenodo.org/records/25390127) (Concept DOI: [10.5281/zenodo.25390126](https://doi.org/10.5281/zenodo.25390126)) · **Writeup:** [kevencrick.com/p/ramsey-expansion-counterexample-lean4/](https://kevencrick.com/p/ramsey-expansion-counterexample-lean4/)
+
 This is a Lean 4 formalization of the counterexample of Manuel Bodirsky, Jan Hubička and Matěj Konečný in *A counterexample to the Ramsey expansion conjecture* (arXiv:2612.28215v1). It depends on nothing beyond Lean core (`Init`). It also contains two additional results about their construction.
 
 **Author of the formalization:** Keven Crick (ORCID 0009-0005-1705-5205).
